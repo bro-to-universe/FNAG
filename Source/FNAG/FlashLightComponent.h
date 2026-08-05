@@ -7,6 +7,11 @@
 #include "Components/SpotLightComponent.h"
 #include "FlashLightComponent.generated.h"
 
+UDELEGATE(BlueprintAuthorityOnly)
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnFlashlightOnSignature);
+
+UDELEGATE(BlueprintAuthorityOnly)
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnFlashlightOffSignature);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class FNAG_API UFlashLightComponent : public UActorComponent
@@ -17,13 +22,13 @@ public:
 	// Sets default values for this component's properties
 	UFlashLightComponent();
 
-protected:
-	// Called when the game starts
-	virtual void BeginPlay() override;
-
 public:
-	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
+	UPROPERTY(BlueprintAssignable);
+	FOnFlashlightOnSignature OnFlashlightOn;
+
+	UPROPERTY(BlueprintAssignable);
+	FOnFlashlightOffSignature OnFlashlightOff;
 
 	UFUNCTION(BlueprintCallable)
 		void Init(USpotLightComponent* SpotLight);

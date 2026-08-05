@@ -6,7 +6,7 @@
 #include "Misc/AutomationTest.h"
 #include "Tests/AutomationEditorCommon.h"
 
-#include "FNAG/FlashLightComponent.h"
+#include "FNAG/FlashlightComponent.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFlashLightComponentTest, "FlashLightComponent", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter | EAutomationTestFlags::CriticalPriority)
 

@@ -13,25 +13,6 @@ UFlashLightComponent::UFlashLightComponent()
 	// ...
 }
 
-
-// Called when the game starts
-void UFlashLightComponent::BeginPlay()
-{
-	Super::BeginPlay();
-
-	// ...
-
-}
-
-
-// Called every frame
-void UFlashLightComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
-}
-
 void UFlashLightComponent::Init(USpotLightComponent* SpotLight)
 {
 	LightComponent = SpotLight;
@@ -43,6 +24,7 @@ void UFlashLightComponent::TurnOn()
 	USpotLightComponent* Light = GetLightComponent();
 	if (Light) {
 		Light->SetIntensity(IntensityValueOn);
+		OnFlashlightOn.Broadcast();
 	}
 }
 
@@ -51,6 +33,7 @@ void UFlashLightComponent::TurnOff()
 	USpotLightComponent* Light = GetLightComponent();
 	if (Light) {
 		Light->SetIntensity(IntensityValueOff);
+		OnFlashlightOff.Broadcast();
 	}
 }
 

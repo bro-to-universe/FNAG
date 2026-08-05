@@ -13,6 +13,7 @@
 #include "PlayerActionType.h"
 #include "SecurityCamera.h"
 #include "QTEComponent.h"
+#include "CounterComponent.h"
 #include "FlashLightComponent.h"
 #include "GymPlayer.generated.h"
 
@@ -118,6 +119,9 @@ public:
 		void TurnFlashLightOff();
 
 	UFUNCTION(BlueprintCallable)
+		bool GetActorsInitialized();
+
+	UFUNCTION(BlueprintCallable)
 		void ClickLeftDoorEvent(FVector DoorLocation);
 	UFUNCTION(BlueprintCallable)
 		void ClickRightDoorEvent(FVector DoorLocation);
@@ -164,7 +168,7 @@ public:
 	FString LastOpenedSecurityCameraId;
 
 	// Flashlight in game
-	UPROPERTY(EditAnywhere);
+	UPROPERTY(EditAnywhere, BlueprintReadOnly);
 	UFlashLightComponent* FlashLightController;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly);
 	USpotLightComponent* Flashlight;
@@ -174,6 +178,8 @@ public:
 	// Right door in game
 	UPROPERTY(BlueprintReadOnly);
 	ADoor* RightDoor;
+	UPROPERTY(BlueprintReadOnly, EditAnywhere);
+	UCounterComponent* PullUpsCounter;
 	// Training bar in game
 	UPROPERTY(BlueprintReadOnly);
 	ATrainingBar* TrainingBar;
@@ -201,7 +207,6 @@ public:
 	UPROPERTY(BlueprintReadOnly);
 	TEnumAsByte<EPlayerActionType> LastStandingActionType = EPlayerActionType::Seating;
 
-
 protected:
 	// Speed of movement when go somewhere
 	UPROPERTY(EditAnywhere);
@@ -223,6 +228,7 @@ protected:
 	float RotationDeltaPitchLimit = 30.f;
 
 private:
+	bool ActorsInitialized = false;
 	// Yaw that turn player
 	float ChangedDeltaYaw = 0.f;
 	// Pitch that turn player
@@ -254,7 +260,8 @@ private:
 	float AmplifierStaminaToChangedPerSecond = 1.f;
 	// Amplifier for amplifier for StaminaPerSecond
 	const float AmplifierAmplifierStaminaToChangedPerSecond = 0.95f;
-
+	
+	void TriggerActorsInitialized();
 	// Find all exist doors in game
 	void FindDoors();
 	// Find training bar in game

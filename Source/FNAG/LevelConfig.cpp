@@ -3,14 +3,6 @@
 
 #include "LevelConfig.h"
 
-ULevelConfig::ULevelConfig() {
-
-}
-
-ULevelConfig::~ULevelConfig()
-{
-}
-
 void ULevelConfig::Init(int Van, int Ricardo, int Billy, int MarkWolf, int Fernando)
 {
 	VanDifficult = Van;

@@ -25,6 +25,6 @@ void UGachiPatrolDifficultVisitor::VisitGachiPatrol(FGachiPosition& Position)
 	}
 	// Determine new delay, that depends on DifficultNumber
 	else {
-		Position.Delay = Position.Delay * ((MaxDifficultNumber + 1 - DifficultNumber) * Coeficent);
+		Position.Delay = Position.Delay * FMath::Exp(((MaxDifficultNumber/2) - DifficultNumber)*Coeficent);
 	}
 }

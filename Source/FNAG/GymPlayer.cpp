@@ -34,11 +34,12 @@ void AGymPlayer::BeginPlay()
 	BindQTEFinishEvent();
 	FindSecurityCameras();
 	CheckDoubleSecurityCameras();
+	PullUpsCounter = NewObject<UCounterComponent>();
 
 	InitPosition = GetActorLocation();
 	InitRotation = GetActorRotation();
 
-	OnActorsInitialized.Broadcast();
+	TriggerActorsInitialized();
 }
 
 // Called every frame
@@ -384,6 +385,15 @@ void AGymPlayer::TurnFlashLightOff()
 		SetActionType(EPlayerActionType::Seating);
 	}
 }
+bool AGymPlayer::GetActorsInitialized()
+{
+	return ActorsInitialized;
+}
+void AGymPlayer::TriggerActorsInitialized()
+{
+	ActorsInitialized = true;
+	OnActorsInitialized.Broadcast();
+}
 void AGymPlayer::FindDoors()
 {
 	UWorld* World = GetWorld();
@@ -491,7 +501,7 @@ void AGymPlayer::ClickRightDoorEvent(FVector DoorLocation)
 }
 void AGymPlayer::ClickDoorEvent(TEnumAsByte<EPlayerActionType> NextDoorStandingType, FVector DoorLocation)
 {
-	if (!IsActionTypeEqualTo(NextDoorStandingType)) {
+	if (!IsActionTypeEqualTo(NextDoorStandingType) && !IsActionTypeEqualTo(NextDoorStandingType) && !IsActionTypeEqualTo(EPlayerActionType::RightDoorClosing) && !IsActionTypeEqualTo(EPlayerActionType::LeftDoorClosing)) {
 		UE_LOG(LogTemp, Warning, TEXT("Click door triggered"));
 		ComeToPosition(DoorLocation);
 

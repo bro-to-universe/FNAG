@@ -12,7 +12,7 @@
 #include "GymGameModeBase.generated.h"
 
 UDELEGATE(BlueprintAuthorityOnly)
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnLevelCompletedSignature, bool, IsSuccess);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnLevelCompletedSignature, bool, IsSuccess, FName, TriggerTitle);
 
 /**
  *
@@ -29,16 +29,10 @@ public:
 		ATimeManager* GetGymTimeManager();
 
 	UFUNCTION(BlueprintCallable)
-		ULevelConfig* GetCurrentLevelGonfig();
+		void CompleteLevelSuccess(FName TriggerTitle);
 
 	UFUNCTION(BlueprintCallable)
-		int GetCurrentLevelNumber();
-
-	UFUNCTION(BlueprintCallable)
-		void CompleteLevelSuccess();
-
-	UFUNCTION(BlueprintCallable)
-		void CompleteLevelFailed();
+		void CompleteLevelFailed(FName TriggerTitle);
 
 	UPROPERTY(BlueprintAssignable)
 		FOnLevelCompletedSignature OnLevelCompleted;
@@ -51,15 +45,4 @@ private:
 	UPROPERTY(NoClear, EditAnywhere);
 	TSubclassOf<AGymPlayer> CustomGymPlayer = AGymPlayer::StaticClass();
 
-	ULevelConfigFactory* LevelConfigFactory;
-
-	UGameManager* GameManager;
-
-	ULevelConfig* LevelConfig;
-
-	void SetLevelConfig(ULevelConfig* Value);
-
-	int CurrentLevelNumber = 0;
-
-	void LoadCurrentLevel();
 };

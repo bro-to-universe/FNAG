@@ -96,34 +96,36 @@ void UGachiPatrol::ChangeCurrentIndex(int Value)
 		NextBranchIndex = NextBranchIndex % BranchesLength;
 	}
 	else {
+		NextBranchIndex = 0;
+	}
+	if (NextBranchIndex == 0) {
 		CurrentPathIndex = FMath::RoundHalfToEven((float)(FMath::FRand() * (MaxPossiblePaths - 1)));
 		NextBranchIndex = 0;
 	}
 
 	// Calculate right next position index
 	const TArray<FGachiPosition> NextBranchPositions = Branches[NextBranchIndex].Positions;
-	const FGachiPosition Position = Branches[CurrentBranchIndex].Positions[CurrentPositionIndex];
-	const int PositionsLength = NextBranchPositions.Num();
+	const int NextPositionsLength = NextBranchPositions.Num();
 
-	// filling the array with items that belong to chosen path   
+	// filling the array with items that belong to chosen path   - fix this code(remove then this comment Jan22)
 	TArray<int> NextOnePathPositionIndexes = {};
-	for (int i = 0; i < PositionsLength; ++i) {
-		if (Position.PathNumber == CurrentPathIndex) {
+	for (int i = 0; i < NextPositionsLength; ++i) {
+		if (NextBranchPositions[i].PathNumber == CurrentPathIndex) {
 			NextOnePathPositionIndexes.Add(i);
 		}
 	}
 	
 	const int PositionsOnePathLength = NextOnePathPositionIndexes.Num();
-	int NextPositionIndex = FMath::RoundHalfToEven((float)(FMath::FRand() * (PositionsLength - 1)));
+	int NextPositionIndex = FMath::RoundHalfToEven((float)(FMath::FRand() * (NextPositionsLength - 1)));
 	if (PositionsOnePathLength > 0) {
 		NextPositionIndex = NextOnePathPositionIndexes[FMath::RoundHalfToEven((float)(FMath::FRand() * (PositionsOnePathLength - 1)))];
 	}
 
-
 	// Visit new point, if it is empty
+	AGachiPoint* CurrentPoint = Branches[CurrentBranchIndex].Positions[CurrentPositionIndex].Point;
 	AGachiPoint* NextPoint = NextBranchPositions[NextPositionIndex].Point;
 	if (!NextPoint->IsPointBusy()) {
-		Position.Point->LeftPoint();
+		CurrentPoint->LeftPoint();
 		NextPoint->VisitPoint();
 		CurrentBranchIndex = NextBranchIndex;
 		CurrentPositionIndex = NextPositionIndex;

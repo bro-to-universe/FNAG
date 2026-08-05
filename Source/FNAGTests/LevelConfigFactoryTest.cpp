@@ -6,7 +6,6 @@
 bool FLevelConfigFactoryTest::RunTest(const FString& Parameters)
 {
 	ULevelConfigFactory* LevelConfigFactory = NewObject<ULevelConfigFactory>();
-	const int CustomNightLevel = 8;
 
 	{
 		ULevelConfig* LevelConfig1 = LevelConfigFactory->GetLevelConfig(1);
@@ -18,16 +17,16 @@ bool FLevelConfigFactoryTest::RunTest(const FString& Parameters)
 		}
 	}
 	{
-		ULevelConfig* LC = LevelConfigFactory->GetLevelConfig(CustomNightLevel);
+		ULevelConfig* LC = LevelConfigFactory->GetCustomNightConfig();
 		ULevelConfig* const ELC = NewObject<ULevelConfig>();
-		ELC->Init(0, 0, 0, 0, 0);
+		ELC->Init(10, 10, 10, 10, 10);
 		if (!LC->Compare(ELC)) {
-			AddError(TEXT("Custom night by default should be equal to 0,0,0,0,0"));
+			AddError(TEXT("Custom night by default should be equal to 10,10,10,10,10"));
 		}
 	}
 	{
 		LevelConfigFactory->UpdateCustomNightConfig(0, 0, 0, 15, 0);
-		ULevelConfig* LC1 = LevelConfigFactory->GetLevelConfig(CustomNightLevel);
+		ULevelConfig* LC1 = LevelConfigFactory->GetCustomNightConfig();
 		ULevelConfig* const ELC1 = NewObject<ULevelConfig>();
 		ELC1->Init(0, 0, 0, 15, 0);
 		if (!LC1->Compare(ELC1)) {
